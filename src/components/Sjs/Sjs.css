@@ -1,0 +1,783 @@
+/* ==========================================
+   SJS (사전직무설명서) 컴포넌트 스타일
+   ========================================== */
+
+/* === 공통 변수 === */
+:root {
+  --sjs-primary: #2563eb;
+  --sjs-primary-hover: #1d4ed8;
+  --sjs-primary-light: #dbeafe;
+  --sjs-danger: #dc2626;
+  --sjs-danger-hover: #b91c1c;
+  --sjs-success: #16a34a;
+  --sjs-warning: #d97706;
+  --sjs-gray-50: #f9fafb;
+  --sjs-gray-100: #f3f4f6;
+  --sjs-gray-200: #e5e7eb;
+  --sjs-gray-300: #d1d5db;
+  --sjs-gray-400: #9ca3af;
+  --sjs-gray-500: #6b7280;
+  --sjs-gray-600: #4b5563;
+  --sjs-gray-700: #374151;
+  --sjs-gray-800: #1f2937;
+  --sjs-gray-900: #111827;
+  --sjs-radius: 8px;
+  --sjs-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --sjs-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* === SJS 폼 스타일 === */
+.sjs-form {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: var(--sjs-radius);
+  box-shadow: var(--sjs-shadow-md);
+  overflow: hidden;
+}
+
+.sjs-form-header {
+  background: linear-gradient(135deg, var(--sjs-primary) 0%, #1e40af 100%);
+  color: #fff;
+  padding: 28px 32px;
+}
+
+.sjs-form-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.sjs-form-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+/* === 탭 네비게이션 === */
+.sjs-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--sjs-gray-200);
+  background: var(--sjs-gray-50);
+  overflow-x: auto;
+}
+
+.sjs-tab {
+  padding: 14px 20px;
+  border: none;
+  background: none;
+  color: var(--sjs-gray-500);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+.sjs-tab:hover {
+  color: var(--sjs-primary);
+  background: var(--sjs-primary-light);
+}
+
+.sjs-tab.active {
+  color: var(--sjs-primary);
+  border-bottom-color: var(--sjs-primary);
+  font-weight: 600;
+}
+
+/* === 폼 콘텐츠 === */
+.sjs-form-content {
+  padding: 24px 32px;
+}
+
+.sjs-section {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sjs-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sjs-section-header h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--sjs-gray-800);
+}
+
+/* === 그리드 레이아웃 === */
+.sjs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .sjs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === 필드 === */
+.sjs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sjs-field.full-width {
+  grid-column: 1 / -1;
+  margin-bottom: 12px;
+}
+
+.sjs-field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sjs-gray-700);
+}
+
+.required {
+  color: var(--sjs-danger);
+}
+
+.sjs-field input[type="text"],
+.sjs-field input[type="number"],
+.sjs-field input[type="date"],
+.sjs-field select,
+.sjs-field textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--sjs-gray-300);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--sjs-gray-800);
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.sjs-field input:focus,
+.sjs-field select:focus,
+.sjs-field textarea:focus {
+  outline: none;
+  border-color: var(--sjs-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.sjs-field textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* === 체크박스 === */
+.sjs-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 400 !important;
+  padding-top: 6px;
+}
+
+.sjs-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sjs-primary);
+}
+
+/* === 카드 (책임, 자격, KPI 항목) === */
+.sjs-card {
+  border: 1px solid var(--sjs-gray-200);
+  border-radius: var(--sjs-radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  background: var(--sjs-gray-50);
+  transition: box-shadow 0.2s;
+}
+
+.sjs-card:hover {
+  box-shadow: var(--sjs-shadow);
+}
+
+.sjs-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sjs-card-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--sjs-primary);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* === 세부 업무 행 === */
+.sjs-task-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sjs-task-bullet {
+  color: var(--sjs-gray-400);
+  font-size: 0.8125rem;
+  min-width: 20px;
+}
+
+.sjs-task-row input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--sjs-gray-300);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--sjs-gray-800);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sjs-task-row input:focus {
+  outline: none;
+  border-color: var(--sjs-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* === 빈 상태 === */
+.sjs-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--sjs-gray-400);
+  font-size: 0.875rem;
+  border: 2px dashed var(--sjs-gray-200);
+  border-radius: var(--sjs-radius);
+}
+
+/* === 버튼 === */
+.sjs-btn-add {
+  padding: 8px 16px;
+  background: var(--sjs-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sjs-btn-add:hover {
+  background: var(--sjs-primary-hover);
+}
+
+.sjs-btn-add-small {
+  padding: 6px 12px;
+  background: none;
+  color: var(--sjs-primary);
+  border: 1px dashed var(--sjs-primary);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+
+.sjs-btn-add-small:hover {
+  background: var(--sjs-primary-light);
+}
+
+.sjs-btn-remove {
+  padding: 6px 12px;
+  background: none;
+  color: var(--sjs-danger);
+  border: 1px solid var(--sjs-danger);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sjs-btn-remove:hover {
+  background: #fef2f2;
+}
+
+/* === 폼 하단 액션 === */
+.sjs-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 32px;
+  border-top: 1px solid var(--sjs-gray-200);
+  background: var(--sjs-gray-50);
+}
+
+.sjs-btn-cancel {
+  padding: 10px 24px;
+  background: #fff;
+  color: var(--sjs-gray-600);
+  border: 1px solid var(--sjs-gray-300);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sjs-btn-cancel:hover {
+  background: var(--sjs-gray-100);
+}
+
+.sjs-btn-submit {
+  padding: 10px 24px;
+  background: var(--sjs-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sjs-btn-submit:hover {
+  background: var(--sjs-primary-hover);
+}
+
+/* ==========================================
+   SJS 뷰(상세보기) 스타일
+   ========================================== */
+
+.sjs-view {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: var(--sjs-radius);
+  box-shadow: var(--sjs-shadow-md);
+  overflow: hidden;
+}
+
+.sjs-view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, var(--sjs-primary) 0%, #1e40af 100%);
+  color: #fff;
+}
+
+.sjs-view-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sjs-view-title-group h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.sjs-view-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.sjs-view-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sjs-btn-back {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.sjs-btn-back:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sjs-btn-edit {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sjs-btn-edit:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 상태 뱃지 */
+.sjs-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-inactive {
+  background: var(--sjs-gray-100);
+  color: var(--sjs-gray-600);
+}
+
+.status-review {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-deprecated {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+/* 뷰 섹션 */
+.sjs-view-section {
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--sjs-gray-100);
+}
+
+.sjs-view-section:last-child {
+  border-bottom: none;
+}
+
+.sjs-view-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sjs-gray-800);
+  margin: 0 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--sjs-primary-light);
+}
+
+.sjs-view-sub-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sjs-gray-700);
+  margin: 16px 0 8px;
+}
+
+.sjs-view-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.sjs-view-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sjs-view-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sjs-gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.sjs-view-value {
+  font-size: 0.9375rem;
+  color: var(--sjs-gray-800);
+  font-weight: 500;
+}
+
+.sjs-view-text {
+  font-size: 0.9375rem;
+  color: var(--sjs-gray-700);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 뷰 카드 */
+.sjs-view-card {
+  background: var(--sjs-gray-50);
+  border: 1px solid var(--sjs-gray-200);
+  border-radius: var(--sjs-radius);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+
+.sjs-view-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.sjs-view-weight {
+  font-size: 0.8125rem;
+  color: var(--sjs-primary);
+  font-weight: 600;
+  background: var(--sjs-primary-light);
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+.sjs-view-tasks {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.sjs-view-tasks li {
+  font-size: 0.875rem;
+  color: var(--sjs-gray-600);
+  line-height: 1.8;
+}
+
+/* 뷰 테이블 */
+.sjs-view-table {
+  overflow-x: auto;
+}
+
+.sjs-view-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.sjs-view-table th {
+  background: var(--sjs-gray-50);
+  color: var(--sjs-gray-600);
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--sjs-gray-200);
+  white-space: nowrap;
+}
+
+.sjs-view-table td {
+  padding: 10px 14px;
+  color: var(--sjs-gray-700);
+  border-bottom: 1px solid var(--sjs-gray-100);
+}
+
+.sjs-view-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--sjs-primary-light);
+  color: var(--sjs-primary);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sjs-required-badge {
+  color: var(--sjs-danger);
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+.sjs-optional-badge {
+  color: var(--sjs-success);
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+.sjs-view-meta {
+  background: var(--sjs-gray-50);
+}
+
+/* ==========================================
+   SJS 목록 스타일
+   ========================================== */
+
+.sjs-list {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sjs-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.sjs-list-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--sjs-gray-900);
+  font-weight: 700;
+}
+
+.sjs-list-count {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: var(--sjs-gray-400);
+}
+
+.sjs-btn-create {
+  padding: 10px 20px;
+  background: var(--sjs-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sjs-btn-create:hover {
+  background: var(--sjs-primary-hover);
+}
+
+/* 필터 영역 */
+.sjs-list-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.sjs-search-box {
+  flex: 1;
+  min-width: 200px;
+}
+
+.sjs-search-box input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--sjs-gray-300);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.sjs-search-box input:focus {
+  outline: none;
+  border-color: var(--sjs-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.sjs-list-filters select {
+  padding: 10px 14px;
+  border: 1px solid var(--sjs-gray-300);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--sjs-gray-700);
+  background: #fff;
+  cursor: pointer;
+}
+
+/* 목록 행 */
+.sjs-list-row {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sjs-list-row:hover {
+  background: var(--sjs-primary-light) !important;
+}
+
+.sjs-code {
+  font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.8125rem;
+  color: var(--sjs-primary);
+}
+
+/* 빈 목록 */
+.sjs-empty-list {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--sjs-gray-400);
+  background: var(--sjs-gray-50);
+  border-radius: var(--sjs-radius);
+  border: 2px dashed var(--sjs-gray-200);
+}
+
+.sjs-empty-list p {
+  margin: 0 0 16px;
+  font-size: 1rem;
+}
+
+/* ==========================================
+   SJS 앱 레이아웃
+   ========================================== */
+
+.sjs-app {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.sjs-app-header {
+  background: #fff;
+  border-bottom: 1px solid var(--sjs-gray-200);
+  padding: 16px 32px;
+  box-shadow: var(--sjs-shadow);
+}
+
+.sjs-app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--sjs-gray-800);
+  font-weight: 700;
+}
+
+.sjs-app-header p {
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  color: var(--sjs-gray-400);
+}
+
+.sjs-app-content {
+  padding: 32px;
+}
+
+/* 토스트 알림 */
+.sjs-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--sjs-gray-800);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  box-shadow: var(--sjs-shadow-md);
+  z-index: 1000;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
